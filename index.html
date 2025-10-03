@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WV Adventure Rides - Survey</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <h1>WV Adventure Rides ®</h1>
+      <p class="tagline">Forest, River, Mountain, and Steed — Survey & Newsletter</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="intro">
+      <h2>We'd love your feedback</h2>
+      <p>Purchased <em>Forest, River, Mountain, and Steed</em>? Let us know what you think and where you mostly ride. Join our newsletter for ride stories, routes, and exclusive updates.</p>
+    </section>
+
+    <section class="card">
+      <form id="survey-form" novalidate>
+        <fieldset id="question1">
+          <legend>What state do you mostly ride in?</legend>
+          <div class="grid radios">
+            <label class="radio"><input type="radio" name="ride_state" value="West Virginia" required> West Virginia</label>
+            <label class="radio"><input type="radio" name="ride_state" value="Pennsylvania"> Pennsylvania</label>
+            <label class="radio"><input type="radio" name="ride_state" value="Virginia"> Virginia</label>
+            <label class="radio"><input type="radio" name="ride_state" value="Maryland"> Maryland</label>
+            <label class="radio"><input type="radio" name="ride_state" value="Tennessee"> Tennessee</label>
+            <label class="radio"><input type="radio" name="ride_state" value="Kentucky"> Kentucky</label>
+            <label class="radio"><input type="radio" name="ride_state" value="Ohio"> Ohio</label>
+            <label class="radio"><input type="radio" name="ride_state" value="North Carolina"> North Carolina</label>
+            <label class="radio"><input type="radio" name="ride_state" value="South Carolina"> South Carolina</label>
+            <label class="radio"><input type="radio" name="ride_state" value="Georgia"> Georgia</label>
+            <label class="radio"><input type="radio" name="ride_state" value="Florida"> Florida</label>
+            <label class="radio"><input type="radio" name="ride_state" value="Others"> Others</label>
+          </div>
+          <p class="help" id="state-help">Choose one option.</p>
+        </fieldset>
+
+        <fieldset id="question2" hidden>
+          <legend>Do you prefer mostly dirt trails or paved roads?</legend>
+          <div class="grid radios">
+            <label class="radio"><input type="radio" name="trail_preference" value="Mostly dirt trails" required> Mostly dirt trails</label>
+            <label class="radio"><input type="radio" name="trail_preference" value="Mostly paved roads"> Mostly paved roads</label>
+            <label class="radio"><input type="radio" name="trail_preference" value="A mix of both"> A mix of both</label>
+            <label class="radio"><input type="radio" name="trail_preference" value="No preference"> No preference</label>
+          </div>
+          <p class="help" id="trail-help">Choose one option.</p>
+        </fieldset>
+
+        <fieldset id="question3" hidden>
+          <legend>What type of bike do you have?</legend>
+          <div class="grid radios">
+            <label class="radio"><input type="radio" name="bike_type" value="Adventure" required> Adventure</label>
+            <label class="radio"><input type="radio" name="bike_type" value="Enduro"> Enduro</label>
+            <label class="radio"><input type="radio" name="bike_type" value="Road"> Road</label>
+            <label class="radio"><input type="radio" name="bike_type" value="Touring"> Touring</label>
+            <label class="radio"><input type="radio" name="bike_type" value="Crotch Rocket"> Crotch Rocket</label>
+            <label class="radio"><input type="radio" name="bike_type" value="Other"> Other</label>
+          </div>
+          <p class="help" id="bike-help">Choose one option.</p>
+        </fieldset>
+
+        <fieldset id="question4" hidden>
+          <legend>Do you believe the availability of adventure and other off- and on-road rider rescue services along the MABDR would be valuable?</legend>
+          <div class="grid radios">
+            <label class="radio"><input type="radio" name="rescue_value" value="Yes, absolutely" required> Yes, absolutely</label>
+            <label class="radio"><input type="radio" name="rescue_value" value="Somewhat"> Somewhat</label>
+            <label class="radio"><input type="radio" name="rescue_value" value="Not really"> Not really</label>
+            <label class="radio"><input type="radio" name="rescue_value" value="Not sure / I don't know"> Not sure / I don't know</label>
+          </div>
+          <p class="help" id="rescue-help">Choose one option.</p>
+        </fieldset>
+
+        <fieldset id="question5" hidden>
+          <legend>Are you interested in get-away weekend or multi-day wilderness riding and camping events?</legend>
+          <div class="grid radios">
+            <label class="radio"><input type="radio" name="events_interest" value="Yes, definitely" required> Yes, definitely</label>
+            <label class="radio"><input type="radio" name="events_interest" value="Occasionally"> Occasionally</label>
+            <label class="radio"><input type="radio" name="events_interest" value="Only day trips"> Only day trips</label>
+            <label class="radio"><input type="radio" name="events_interest" value="Not interested"> Not interested</label>
+          </div>
+          <p class="help" id="events-help">Choose one option.</p>
+        </fieldset>
+
+        <fieldset id="question6" hidden>
+          <legend>Would a West Virginia Adventure rider venue with campsite, entertainment, and BBQ interest you?</legend>
+          <div class="grid radios">
+            <label class="radio"><input type="radio" name="venue_interest" value="Yes, very much" required> Yes, very much</label>
+            <label class="radio"><input type="radio" name="venue_interest" value="Maybe / depends on location"> Maybe / depends on location</label>
+            <label class="radio"><input type="radio" name="venue_interest" value="Not really"> Not really</label>
+            <label class="radio"><input type="radio" name="venue_interest" value="No"> No</label>
+          </div>
+          <p class="help" id="venue-help">Choose one option.</p>
+        </fieldset>
+
+        <fieldset id="question7" hidden>
+          <legend>Would you be interested in supporting, being involved in, or contributing to the development of a WV Adventure rider venue?</legend>
+          <div class="grid radios">
+            <label class="radio"><input type="radio" name="development_interest" value="Yes – I'd love to help" required> Yes – I'd love to help</label>
+            <label class="radio"><input type="radio" name="development_interest" value="Possibly – tell me more"> Possibly – tell me more</label>
+            <label class="radio"><input type="radio" name="development_interest" value="I'd support as a participant"> I'd support as a participant</label>
+            <label class="radio"><input type="radio" name="development_interest" value="Not at this time"> Not at this time</label>
+          </div>
+          <p class="help" id="development-help">Choose one option.</p>
+        </fieldset>
+
+
+        <p class="form-message" id="survey-message" role="alert" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <section class="card" aria-labelledby="newsletter-title" id="newsletter-section" hidden>
+      <h3 id="newsletter-title">Join the Newsletter</h3>
+      <form id="newsletter-form" novalidate>
+        <div class="grid two">
+          <label>
+            <span>First name</span>
+            <input type="text" name="first_name" autocomplete="given-name" required>
+          </label>
+          <label>
+            <span>Last name</span>
+            <input type="text" name="last_name" autocomplete="family-name" required>
+          </label>
+        </div>
+        <label>
+          <span>Email</span>
+          <input type="email" name="email" autocomplete="email" required>
+        </label>
+        <label>
+          <span>State (for ride updates)</span>
+          <input type="text" name="state" autocomplete="address-level1" placeholder="e.g., WV" required>
+        </label>
+
+        <label class="checkbox">
+          <input type="checkbox" name="agree" required>
+          <span>I agree to receive emails from WV Adventure Rides.</span>
+        </label>
+
+        <button type="submit" class="btn accent">Subscribe</button>
+        <p class="form-message" id="newsletter-message" role="alert" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <section class="card" hidden id="thanks" aria-live="polite">
+      <h3>Thank you!</h3>
+      <p>Your responses have been received. If you subscribed, please check your inbox for a confirmation message.</p>
+      <button class="btn" id="back-btn">Back</button>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© 2025, WV Adventure Rides ®</p>
+      <p class="social">Follow us @</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  
+</body>
+</html>
+
