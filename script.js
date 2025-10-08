@@ -1,4 +1,7 @@
 (() => {
+  // IMPORTANT: Replace this with your Google Apps Script Web App URL
+  const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwPquS-3bp8tTkFawl7Zjq_se9BlnhOaXCTAgqmRH9i7Y4NOPbTYIV_EJrcq9YWfF-E/exec';
+  
   const surveyForm = document.getElementById('survey-form');
   const surveyMsg = document.getElementById('survey-message');
   const newsletterForm = document.getElementById('newsletter-form');
@@ -44,91 +47,57 @@
       const payload = { ride_state: rideState, submitted_at: new Date().toISOString() };
       saveLocal('surveyResponse', payload);
       
-      try {
-        await fakePost('/api/survey', payload);
-        setMessage(surveyMsg, `Selected: ${rideState}. Next question...`, 'success');
-        showNextQuestion(1);
-      } catch (err) {
-        setMessage(surveyMsg, 'Could not save right now. Saved locally; will retry.', 'error');
-      }
+      // Don't send to Google Sheets yet - just save locally and continue
+      setMessage(surveyMsg, `Selected: ${rideState}. Next question...`, 'success');
+      showNextQuestion(1);
     } else if (e.target.name === 'trail_preference') {
       const trailPreference = e.target.value;
       const existingData = loadLocal('surveyResponse') || {};
       const payload = { ...existingData, trail_preference: trailPreference, submitted_at: new Date().toISOString() };
       saveLocal('surveyResponse', payload);
       
-      try {
-        await fakePost('/api/survey', payload);
-        setMessage(surveyMsg, `Selected: ${trailPreference}. Next question...`, 'success');
-        showNextQuestion(2);
-      } catch (err) {
-        setMessage(surveyMsg, 'Could not save right now. Saved locally; will retry.', 'error');
-      }
+      setMessage(surveyMsg, `Selected: ${trailPreference}. Next question...`, 'success');
+      showNextQuestion(2);
     } else if (e.target.name === 'bike_type') {
       const bikeType = e.target.value;
       const existingData = loadLocal('surveyResponse') || {};
       const payload = { ...existingData, bike_type: bikeType, submitted_at: new Date().toISOString() };
       saveLocal('surveyResponse', payload);
 
-      try {
-        await fakePost('/api/survey', payload);
-        setMessage(surveyMsg, `Selected: ${bikeType}. Next question...`, 'success');
-        showNextQuestion(3);
-      } catch (err) {
-        setMessage(surveyMsg, 'Could not save right now. Saved locally; will retry.', 'error');
-      }
+      setMessage(surveyMsg, `Selected: ${bikeType}. Next question...`, 'success');
+      showNextQuestion(3);
     } else if (e.target.name === 'rescue_value') {
       const value = e.target.value;
       const existingData = loadLocal('surveyResponse') || {};
       const payload = { ...existingData, rescue_value: value, submitted_at: new Date().toISOString() };
       saveLocal('surveyResponse', payload);
 
-      try {
-        await fakePost('/api/survey', payload);
-        setMessage(surveyMsg, `Selected: ${value}. Next question...`, 'success');
-        showNextQuestion(4);
-      } catch (err) {
-        setMessage(surveyMsg, 'Could not save right now. Saved locally; will retry.', 'error');
-      }
+      setMessage(surveyMsg, `Selected: ${value}. Next question...`, 'success');
+      showNextQuestion(4);
     } else if (e.target.name === 'events_interest') {
       const value = e.target.value;
       const existingData = loadLocal('surveyResponse') || {};
       const payload = { ...existingData, events_interest: value, submitted_at: new Date().toISOString() };
       saveLocal('surveyResponse', payload);
 
-      try {
-        await fakePost('/api/survey', payload);
-        setMessage(surveyMsg, `Selected: ${value}. Next question...`, 'success');
-        showNextQuestion(5);
-      } catch (err) {
-        setMessage(surveyMsg, 'Could not save right now. Saved locally; will retry.', 'error');
-      }
+      setMessage(surveyMsg, `Selected: ${value}. Next question...`, 'success');
+      showNextQuestion(5);
     } else if (e.target.name === 'venue_interest') {
       const value = e.target.value;
       const existingData = loadLocal('surveyResponse') || {};
       const payload = { ...existingData, venue_interest: value, submitted_at: new Date().toISOString() };
       saveLocal('surveyResponse', payload);
 
-      try {
-        await fakePost('/api/survey', payload);
-        setMessage(surveyMsg, `Selected: ${value}. Next question...`, 'success');
-        showNextQuestion(6);
-      } catch (err) {
-        setMessage(surveyMsg, 'Could not save right now. Saved locally; will retry.', 'error');
-      }
+      setMessage(surveyMsg, `Selected: ${value}. Next question...`, 'success');
+      showNextQuestion(6);
     } else if (e.target.name === 'development_interest') {
       const value = e.target.value;
       const existingData = loadLocal('surveyResponse') || {};
       const payload = { ...existingData, development_interest: value, submitted_at: new Date().toISOString() };
       saveLocal('surveyResponse', payload);
 
-      try {
-        await fakePost('/api/survey', payload);
-        setMessage(surveyMsg, `Selected: ${value}. Next, join our newsletter below.`, 'success');
-        revealNewsletter();
-      } catch (err) {
-        setMessage(surveyMsg, 'Could not save right now. Saved locally; will retry.', 'error');
-      }
+      setMessage(surveyMsg, `Selected: ${value}. Next, join our newsletter below.`, 'success');
+      revealNewsletter();
     }
   });
 
@@ -157,26 +126,56 @@
       return;
     }
 
-    const payload = { first_name: firstName, last_name: lastName, email, state, agree, submitted_at: new Date().toISOString() };
-    saveLocal('newsletterInfo', payload);
+    const newsletterPayload = { first_name: firstName, last_name: lastName, email, state, agree, submitted_at: new Date().toISOString() };
+    saveLocal('newsletterInfo', newsletterPayload);
 
-    // Submission stub: replace with your email marketing API endpoint
+    // Get the survey responses from localStorage
+    const surveyData = loadLocal('surveyResponse') || {};
+
+    // Send BOTH survey and newsletter data to Google Sheets
     try {
-      await fakePost('/api/newsletter', payload);
+      // Send survey data
+      if (Object.keys(surveyData).length > 0) {
+        await sendToGoogleSheets({ ...surveyData, endpoint: 'survey' });
+        console.log('✅ Survey data submitted successfully!');
+      }
+      
+      // Small delay to avoid rate limiting
+      await new Promise(resolve => setTimeout(resolve, 500));
+      
+      // Send newsletter data
+      await sendToGoogleSheets({ ...newsletterPayload, endpoint: 'newsletter' });
+      console.log('✅ Newsletter data submitted successfully!');
+      
       setMessage(newsletterMsg, 'You are subscribed! Check your inbox. ✅', 'success');
       // Keep values for convenience except agree
       newsletterForm.agree.checked = false;
       showThanks();
     } catch (err) {
       setMessage(newsletterMsg, 'Could not subscribe right now. Saved locally; will retry.', 'error');
+      console.error('❌ Submission error:', err);
     }
   });
 
-  // Simple fake network function; replace with real fetch
-  function fakePost(url, body) {
-    return new Promise((resolve) => {
-      setTimeout(resolve, 600);
+  // Send data to Google Sheets via Apps Script
+  async function sendToGoogleSheets(data) {
+    if (!GOOGLE_SCRIPT_URL || GOOGLE_SCRIPT_URL.includes('YOUR_GOOGLE_APPS_SCRIPT')) {
+      console.warn('Google Apps Script URL not configured. Data saved locally only.');
+      // Simulate success for testing without setup
+      return new Promise((resolve) => setTimeout(resolve, 600));
+    }
+
+    const response = await fetch(GOOGLE_SCRIPT_URL, {
+      method: 'POST',
+      mode: 'no-cors', // Required for Google Apps Script
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify(data)
     });
+
+    // Note: With 'no-cors', we can't read the response, but the request will still work
+    return response;
   }
 
   function showThanks() {
